@@ -1,0 +1,19 @@
+
+<div class="row">
+<% @flats.each do |flat| %>
+  <div class="col-md-4 mb-3">
+    <div class="card">
+      <% if flat.picture_url.present? %>
+        <img src="<%= flat.picture_url %>" class="card-img-top" style="height:200px; object-fit:cover;">
+      <% end %>
+      <div class="card-body">
+        <h5 class="card-title"><%= flat.name %></h5>
+        <p class="card-text"><%= flat.address %></p>
+        <p class="card-text"><%= flat.price_per_night %>€/night</p>
+        <%= link_to "View", flat_path(flat), class: "btn btn-primary" %>
+        <%= link_to "Edit", edit_flat_path(flat), class: "btn btn-warning" %>
+        <%= link_to "Delete", flat_path(flat), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
+      </div>
+    </div>
+  </div>
+<% end %>
